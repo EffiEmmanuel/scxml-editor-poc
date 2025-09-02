@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="state1">
+  <!-- Visual Editor Data: eyJub2RlcyI6W3siaWQiOiJzdGF0ZTEiLCJwb3NpdGlvbiI6eyJ4Ijo1MCwieSI6NTB9LCJkYXRhIjp7ImxhYmVsIjoic3RhdGUxIiwiaXNJbml0aWFsIjp0cnVlLCJpc0ZpbmFsIjpmYWxzZSwib25FbnRyeSI6IiIsIm9uRXhpdCI6IiIsInRyYW5zaXRpb25zIjpbeyJldmVudCI6ImV2ZW50MSIsInRhcmdldCI6InN0YXRlMiIsImNvbmRpdGlvbiI6IiIsImFjdGlvbiI6IiJ9XX19LHsiaWQiOiJzdGF0ZTIiLCJwb3NpdGlvbiI6eyJ4IjoyNTAsInkiOjUwfSwiZGF0YSI6eyJsYWJlbCI6InN0YXRlMiIsImlzSW5pdGlhbCI6ZmFsc2UsImlzRmluYWwiOnRydWUsIm9uRW50cnkiOiIiLCJvbkV4aXQiOiIiLCJ0cmFuc2l0aW9ucyIjW119fV0sImVkZ2VzIjpbeyJpZCI6InN0YXRlMS1zdGF0ZTItMCIsInNvdXJjZSI6InN0YXRlMSIsInRhcmdldCI6InN0YXRlMiIsImxhYmVsIjoiZXZlbnQxIn1dfQ== -->
+  <state id="state1" visual-x="50" visual-y="50">
+    <transition event="event1" target="state2" />
+  </state>
+  <state id="state2" final="true" visual-x="250" visual-y="50">
+  </state>
+</scxml>

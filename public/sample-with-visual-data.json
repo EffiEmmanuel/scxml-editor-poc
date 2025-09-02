@@ -1,0 +1,129 @@
+{
+  "nodes": [
+    {
+      "id": "idle",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "data": {
+        "label": "idle",
+        "isInitial": true,
+        "isFinal": false,
+        "onEntry": "console.log('Entering idle state');",
+        "onExit": "console.log('Exiting idle state');",
+        "transitions": [
+          {
+            "event": "start",
+            "target": "active",
+            "condition": "",
+            "action": ""
+          },
+          {
+            "event": "error",
+            "target": "error",
+            "condition": "",
+            "action": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "active",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "data": {
+        "label": "active",
+        "isInitial": false,
+        "isFinal": false,
+        "onEntry": "console.log('Entering active state');",
+        "onExit": "console.log('Exiting active state');",
+        "transitions": [
+          {
+            "event": "stop",
+            "target": "idle",
+            "condition": "",
+            "action": ""
+          },
+          {
+            "event": "complete",
+            "target": "completed",
+            "condition": "",
+            "action": ""
+          },
+          {
+            "event": "error",
+            "target": "error",
+            "condition": "",
+            "action": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "completed",
+      "position": {
+        "x": 500,
+        "y": 100
+      },
+      "data": {
+        "label": "completed",
+        "isInitial": false,
+        "isFinal": true,
+        "onEntry": "console.log('Task completed!');",
+        "onExit": "",
+        "transitions": []
+      }
+    },
+    {
+      "id": "error",
+      "position": {
+        "x": 300,
+        "y": 300
+      },
+      "data": {
+        "label": "error",
+        "isInitial": false,
+        "isFinal": true,
+        "onEntry": "console.log('An error occurred');",
+        "onExit": "",
+        "transitions": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "idle-active-0",
+      "source": "idle",
+      "target": "active",
+      "label": "start"
+    },
+    {
+      "id": "idle-error-1",
+      "source": "idle",
+      "target": "error",
+      "label": "error"
+    },
+    {
+      "id": "active-idle-0",
+      "source": "active",
+      "target": "idle",
+      "label": "stop"
+    },
+    {
+      "id": "active-completed-1",
+      "source": "active",
+      "target": "completed",
+      "label": "complete"
+    },
+    {
+      "id": "active-error-2",
+      "source": "active",
+      "target": "error",
+      "label": "error"
+    }
+  ],
+  "scxml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<scxml xmlns=\"http://www.w3.org/2005/07/scxml\" version=\"1.0\" initial=\"idle\">\n  <state id=\"idle\">\n    <onentry>console.log('Entering idle state');</onentry>\n    <onexit>console.log('Exiting idle state');</onexit>\n    <transition event=\"start\" target=\"active\" />\n    <transition event=\"error\" target=\"error\" />\n  </state>\n  \n  <state id=\"active\">\n    <onentry>console.log('Entering active state');</onentry>\n    <onexit>console.log('Exiting active state');</onexit>\n    <transition event=\"stop\" target=\"idle\" />\n    <transition event=\"complete\" target=\"completed\" />\n    <transition event=\"error\" target=\"error\" />\n  </state>\n  \n  <state id=\"completed\" final=\"true\">\n    <onentry>console.log('Task completed!');</onentry>\n  </state>\n  \n  <state id=\"error\" final=\"true\">\n    <onentry>console.log('An error occurred');</onentry>\n  </state>\n</scxml>"
+}

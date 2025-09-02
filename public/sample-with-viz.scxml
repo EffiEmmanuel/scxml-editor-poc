@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scxml xmlns="http://www.w3.org/2005/07/scxml" xmlns:viz="http://phrogz.net/visual-scxml" version="1.0" datamodel="ecmascript" name="SampleStateMachine" initial="StateA">
+  <state id="StateA" viz:xywh="50 100 120 60">
+    <transition target="StateB" event="next" viz:pts="170 130 200 130" />
+  </state>
+  <state id="StateB" viz:xywh="250 100 120 60">
+    <transition target="StateC" event="continue" viz:pts="370 130 400 130" />
+  </state>
+  <state id="StateC" viz:xywh="450 100 120 60">
+    <transition target="StateA" event="reset" viz:pts="570 130 50 130" />
+  </state>
+</scxml>

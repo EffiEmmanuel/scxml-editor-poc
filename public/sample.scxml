@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="idle">
+  <state id="idle">
+    <onentry>console.log('Entering idle state');</onentry>
+    <onexit>console.log('Exiting idle state');</onexit>
+    <transition event="start" target="active" />
+    <transition event="error" target="error" />
+  </state>
+  
+  <state id="active">
+    <onentry>console.log('Entering active state');</onentry>
+    <onexit>console.log('Exiting active state');</onexit>
+    <transition event="stop" target="idle" />
+    <transition event="complete" target="completed" />
+    <transition event="error" target="error" />
+  </state>
+  
+  <state id="completed" final="true">
+    <onentry>console.log('Task completed!');</onentry>
+  </state>
+  
+  <state id="error" final="true">
+    <onentry>console.log('An error occurred');</onentry>
+  </state>
+</scxml>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="powerOff">
+  <state id="powerOff" visual-x="50" visual-y="200">
+    <transition event="power" target="powerOn"/>
+  </state>
+  
+  <state id="powerOn" visual-x="350" visual-y="200">
+    <transition event="power" target="powerOff"/>
+    <transition event="operate" target="operating"/>
+    
+    <state id="idle" visual-x="50" visual-y="80">
+      <transition event="start" target="working"/>
+    </state>
+    
+    <state id="working" visual-x="200" visual-y="80">
+      <transition event="pause" target="paused"/>
+      <transition event="stop" target="idle"/>
+    </state>
+    
+    <state id="paused" visual-x="125" visual-y="180">
+      <transition event="resume" target="working"/>
+      <transition event="stop" target="idle"/>
+    </state>
+  </state>
+  
+  <state id="operating" visual-x="650" visual-y="200">
+    <transition event="complete" target="powerOn"/>
+    <transition event="error" target="errorState"/>
+  </state>
+  
+  <state id="errorState" visual-x="950" visual-y="200">
+    <transition event="reset" target="powerOn"/>
+  </state>
+</scxml>

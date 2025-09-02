@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="idle">
+  <!-- Visual Editor Data: eyJub2RlcyI6W3siaWQiOiJpZGxlIiwicG9zaXRpb24iOnsieCI6MTAwLCJ5Ijo1MH0sImRhdGEiOnsibGFiZWwiOiJpZGxlIiwiaXNJbml0aWFsIjp0cnVlLCJvbkVudHJ5IjoiY29uc29sZS5sb2coJ0VudGVyaW5nIGlkbGUgc3RhdGUnKTsiLCJvbkV4aXQiOiIiLCJ0cmFuc2l0aW9ucyI6W3siZXZlbnQiOiJzdGFydCIsInRhcmdldCI6ImFjdGl2ZSIsImNvbmRpdGlvbiI6IiIsImFjdGlvbiI6IiJ9XX19LHsiaWQiOiJhY3RpdmUiLCJwb3NpdGlvbiI6eyJ4IjoyNTAsInkiOjUwfSwiZGF0YSI6eyJsYWJlbCI6ImFjdGl2ZSIsImlzSW5pdGlhbCI6ZmFsc2UsImlzRmluYWwiOmZhbHNlLCJvbkVudHJ5IjoiY29uc29sZS5sb2coJ0VudGVyaW5nIGFjdGl2ZSBzdGF0ZScpOyIsIm9uRXhpdCI6IiIsInRyYW5zaXRpb25zIjpbeyJldmVudCI6InN0b3AiLCJ0YXJnZXQiOiJpZGxlIiwiY29uZGl0aW9uIjoiIiwiYWN0aW9uIjoiIn0seyJldmVudCI6ImNvbXBsZXRlIiwidGFyZ2V0IjoiY29tcGxldGVkIiwiY29uZGl0aW9uIjoiIiwiYWN0aW9uIjoiIn1dfX0seyJpZCI6ImNvbXBsZXRlZCIsInBvc2l0aW9uIjp7IngiOjQwMCwieSI6NTB9LCJkYXRhIjp7ImxhYmVsIjoiY29tcGxldGVkIiwiaXNJbml0aWFsIjpmYWxzZSwiaXNGaW5hbCI6dHJ1ZSwib25FbnRyeSI6ImNvbnNvbGUubG9nKCdUYXNrIGNvbXBsZXRlZCEpOyIsIm9uRXhpdCI6IiIsInRyYW5zaXRpb25zIjpbXX19XSwic2VkZ2VzIjpbeyJpZCI6ImlkbGUtYWN0aXZlLTAiLCJzb3VyY2UiOiJpZGxlIiwidGFyZ2V0IjoiYWN0aXZlIiwibGFiZWwiOiJzdGFydCJ9LHsiaWQiOiJhY3RpdmUtY29tcGxldGVkLTEiLCJzb3VyY2UiOiJhY3RpdmUiLCJ0YXJnZXQiOiJjb21wbGV0ZWQiLCJsYWJlbCI6ImNvbXBsZXRlIn1dfQ== -->
+  <state id="idle" visual-x="100" visual-y="50">
+    <onentry>console.log('Entering idle state');</onentry>
+    <transition event="start" target="active" />
+  </state>
+  
+  <state id="active" visual-x="250" visual-y="50">
+    <onentry>console.log('Entering active state');</onentry>
+    <transition event="stop" target="idle" />
+    <transition event="complete" target="completed" />
+  </state>
+  
+  <state id="completed" final="true" visual-x="400" visual-y="50">
+    <onentry>console.log('Task completed!');</onentry>
+  </state>
+</scxml>
